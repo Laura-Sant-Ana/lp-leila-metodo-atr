@@ -106,12 +106,14 @@
   .step--reverse li{padding-left:0;padding-right:30px}
   .step--reverse li::before{left:auto;right:0}
 
-  .extras{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:80px}
-  .extra{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px}
-  .extra__icon{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(63,134,173,.1);color:var(--blue)}
-  .extra__icon svg{width:24px;height:24px}
-  .extra h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px}
-  .extra p{font-size:15px}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:90px}
+  .extra{background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px 14px 32px;transition:transform .3s ease, box-shadow .3s ease}
+  .extra:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(16,32,42,.35)}
+  .extra__art{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(circle at 70% 25%,#22465a 0%,var(--ink) 65%);display:grid;place-items:center}
+  .extra__art svg{width:68%;height:auto;max-height:84%}
+  .extra__badge{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px}
+  .extra h4{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:26px 18px 8px}
+  .extra p{font-size:16px;margin:0 18px}
   .method__cta{text-align:center;margin-top:70px}
   .method__cta p{margin-top:16px;font-size:14px;color:var(--muted)}
 
@@ -259,14 +261,69 @@
     </div>
 
     <div class="extras">
-      <div class="extra">
-        <div class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M12 8v4M12 16h.01"/></svg></div>
-        <div><h4>Módulo anti-pegadinhas</h4><p>Macetes, dicas e orientações para evitar as famosas "pegadinhas" do mundo das milhas.</p></div>
-      </div>
-      <div class="extra">
-        <div class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
-        <div><h4>O cartão certo pra você</h4><p>Descubra qual cartão de crédito faz mais sentido para a sua realidade e seus objetivos.</p></div>
-      </div>
+      <article class="extra">
+        <div class="extra__art">
+          <span class="extra__badge">Módulo extra</span>
+          <!-- Ilustração: bilhete aéreo com anzol (pegadinha) + lupa + escudo -->
+          <svg viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- bilhete -->
+            <g stroke="#f4efe6" stroke-width="5">
+              <path d="M62 52h150a10 10 0 0 1 10 10v12a14 14 0 0 0 0 28v12a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10v-12a14 14 0 0 0 0-28V62a10 10 0 0 1 10-10z"/>
+              <path d="M170 58v66" stroke-dasharray="2 10"/>
+              <path d="M76 82h60M76 98h40"/>
+            </g>
+            <path d="M188 78l14 8-14 8-3-4 6-4-6-4z" fill="#ec9236"/>
+            <!-- anzol pendurado -->
+            <g stroke="#f4efe6" stroke-width="5">
+              <path d="M110 18v22"/>
+              <path d="M110 40v12c0 8 12 8 12 0v-4"/>
+            </g>
+            <path d="M118 46l6-4 1 7z" fill="#f4efe6"/>
+            <!-- lupa -->
+            <g stroke="#f4efe6" stroke-width="5">
+              <circle cx="232" cy="118" r="26" fill="#10202a"/>
+              <path d="M251 137l20 20"/>
+            </g>
+            <!-- escudo dentro da lupa -->
+            <path d="M232 103l13 5v9c0 8-6 14-13 16-7-2-13-8-13-16v-9z" fill="#ec9236"/>
+            <path d="M226 118l4 4 8-8" stroke="#10202a" stroke-width="4"/>
+            <!-- brilho -->
+            <path d="M268 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ec9236"/>
+            <circle cx="40" cy="132" r="4" fill="#6cc1cf"/>
+          </svg>
+        </div>
+        <h4>Módulo anti-pegadinhas</h4>
+        <p>Macetes, dicas e orientações para evitar as famosas "pegadinhas" do mundo das milhas.</p>
+      </article>
+      <article class="extra">
+        <div class="extra__art">
+          <span class="extra__badge">Módulo extra</span>
+          <!-- Ilustração: cartões empilhados + check + aviãozinho -->
+          <svg viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- cartão de trás -->
+            <g stroke="#f4efe6" stroke-width="5" opacity=".45">
+              <rect x="70" y="34" width="140" height="88" rx="12" transform="rotate(-8 140 78)"/>
+            </g>
+            <!-- cartão da frente -->
+            <g stroke="#f4efe6" stroke-width="5">
+              <rect x="92" y="62" width="150" height="94" rx="12" fill="#10202a"/>
+              <path d="M92 86h150"/>
+              <path d="M110 132h34M154 132h18"/>
+            </g>
+            <rect x="110" y="98" width="26" height="18" rx="4" fill="#ec9236"/>
+            <!-- selo check -->
+            <circle cx="236" cy="66" r="22" fill="#ec9236"/>
+            <path d="M226 66l7 7 13-13" stroke="#10202a" stroke-width="5"/>
+            <!-- aviãozinho com rastro -->
+            <path d="M40 150c18-8 30-30 38-58" stroke="#6cc1cf" stroke-width="3" stroke-dasharray="3 9"/>
+            <path d="M80 70l14 10-4 3-12-6-5 5 3 7-3 2-6-8-9-2 1-4 8 0 4-6-5-11 4-1z" fill="#f4efe6"/>
+            <!-- brilho -->
+            <path d="M278 120l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ec9236"/>
+          </svg>
+        </div>
+        <h4>O cartão certo pra você</h4>
+        <p>Descubra qual cartão de crédito faz mais sentido para a sua realidade e seus objetivos.</p>
+      </article>
     </div>
 
     <div class="method__cta">
