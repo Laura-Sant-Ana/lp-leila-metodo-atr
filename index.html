@@ -260,8 +260,10 @@
   .closing__box ul{list-style:none;display:grid;gap:12px;margin-bottom:28px}
   .closing__box li{display:flex;gap:12px;font-size:16px;color:var(--ink)}
   .closing__box li b{flex:none;width:22px}
-  .closing__price{text-align:center;font-size:18px;color:var(--ink);margin-bottom:6px}
-  .closing__price strong{font-size:34px;font-weight:900;letter-spacing:-.03em}
+  .closing__price{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);margin:8px 0 10px}
+  .closing__price span{font-size:17px;color:var(--text)}
+  .closing__price strong{font-size:clamp(56px,7vw,76px);font-weight:900;letter-spacing:-.05em;line-height:1}
+  .closing__price small{font-size:.38em;font-weight:800;letter-spacing:-.02em;vertical-align:.95em;margin-right:6px}
   .closing__guar{text-align:center;font-size:14px;color:var(--muted);margin-bottom:24px}
   .closing__box .btn{width:100%}
   .closing__sign{margin-top:44px;font-size:18px;color:rgba(255,255,255,.85)}
@@ -793,7 +795,7 @@
         <li><b>🎁</b>Bônus: 1 mês no Grupo Alertas do Milhão</li>
         <li><b>📅</b>1 ano de acesso</li>
       </ul>
-      <div class="closing__price">Tudo isso por <strong>R$ 197</strong></div>
+      <div class="closing__price"><span>Tudo isso por</span><strong><small>R$</small>197</strong></div>
       <div class="closing__guar">🛡️ Garantia de 7 dias. Não gostou? Devolvo seu dinheiro, sem perguntas.</div>
       <a href="https://sun.eduzz.com/89AQ2KB5WD" class="btn js-checkout">Quero descobrir onde estão minhas milhas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
