@@ -46,8 +46,8 @@
       radial-gradient(ellipse at 50% 30%, rgba(29,74,99,.15), rgba(10,24,33,.5))}
   @keyframes slowzoom{to{transform:scale(1.12)}}
   .hero__top{display:flex;justify-content:center;padding-top:34px}
-  .logo-pill{background:rgba(255,255,255,.96);padding:10px 22px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
-  .logo-pill img{height:44px;width:auto}
+  .logo-pill{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+  .logo-pill img{height:64px;width:auto}
   .hero__content{text-align:center;padding:64px 0 120px}
   .hero__content .eyebrow{color:var(--orange-soft)}
   .hero h1{font-size:clamp(38px,5.6vw,74px);font-weight:800;line-height:1.04;letter-spacing:-.035em;margin:22px auto 22px;max-width:15ch}
@@ -164,10 +164,13 @@
   .shot{flex:0 0 300px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 24px 40px -30px rgba(16,32,42,.35)}
   .shot img{width:100%;border-radius:16px}
   .shot figcaption{font-size:13px;font-weight:600;color:var(--muted);padding:12px 8px 4px}
-  .carousel__nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
-  .carousel__btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .carousel{padding:0 72px}
+  .carousel__btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(16,32,42,.35);transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .carousel__btn--prev{left:0}
+  .carousel__btn--next{right:0}
   .carousel__btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
   .carousel__btn svg{width:20px;height:20px}
+  @media (max-width:560px){.carousel{padding:0}.carousel__btn{width:44px;height:44px}.carousel__btn--prev{left:-6px}.carousel__btn--next{right:-6px}}
 
   /* ---------- QUEM SOU EU ---------- */
   .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
@@ -182,12 +185,16 @@
   .about__text p{font-size:17px;margin-bottom:18px}
   .about__text p.lead{font-size:20px;font-weight:500;color:var(--ink)}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0}
-  .fact{border:1px solid var(--line);border-radius:18px;padding:20px}
-  .fact strong{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-  .fact span{font-size:14px;color:var(--muted)}
+  .fact{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+  .fact__icon{width:44px;height:44px;border-radius:14px;background:rgba(236,146,54,.12);color:var(--orange);display:grid;place-items:center}
+  .fact__icon svg{width:22px;height:22px}
+  .fact span{font-size:15px;font-weight:600;line-height:1.4;color:var(--ink)}
   .about__sign{font-size:19px;font-weight:700;color:var(--ink)}
 
   /* ---------- BÔNUS ---------- */
+  .bonus-sec{isolation:isolate}
+  .bonus-sec::before{content:"";position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1687992193298-af75164a10bd?w=2200&q=70&auto=format&fit=crop') center/cover no-repeat;opacity:.55}
+  .bonus-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 45%,rgba(29,74,99,.55) 0%,rgba(16,32,42,.88) 60%,rgba(16,32,42,.97) 100%)}
   .bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .bonus{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:14px 14px 34px}
   .bonus .extra__art{background:radial-gradient(circle at 30% 20%,#2a5a73 0%,#142a37 70%)}
@@ -211,8 +218,8 @@
   .offer__card .btn{width:100%}
   .offer__secure{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--muted)}
   .offer__secure svg{width:15px;height:15px}
-  .guarantee{border-radius:32px;padding:52px 44px;background:var(--ink);color:rgba(255,255,255,.78);display:flex;flex-direction:column;justify-content:center}
-  .seal{width:140px;height:140px;margin-bottom:28px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+  .guarantee{border-radius:32px;padding:52px 44px;background:var(--ink);color:rgba(255,255,255,.78);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .seal{width:min(240px,70%);height:auto;margin-bottom:32px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
   .guarantee h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.12;color:#fff;margin-bottom:16px}
   .guarantee h3 em{font-style:normal;color:var(--orange)}
   .guarantee p{font-size:16px}
@@ -250,7 +257,7 @@
   .closing__sign strong{color:#fff}
 
   .footer{background:#0a161d;color:rgba(255,255,255,.5);text-align:center;padding:34px 0;font-size:13px}
-  .footer img{height:34px;margin:0 auto 14px;background:#fff;border-radius:999px;padding:4px 12px;box-sizing:content-box}
+  .footer img{height:46px;margin:0 auto 14px}
 
   /* ---------- Divisórias com seta ---------- */
   .section,.method,.ident,.closing{position:relative}
@@ -274,7 +281,7 @@
   }
   @media (max-width:560px){
     .wrap{width:calc(100% - 32px)}
-    .logo-pill img{height:36px}
+    .logo-pill img{height:50px}
     .hero__content{padding:44px 0 80px}
     .video{margin:36px auto 34px;outline-offset:5px}
     .btn{width:100%;padding:19px 22px;font-size:14px}
@@ -357,7 +364,6 @@
 
 <!-- ================= IDENTIFICAÇÃO ================= -->
 <section class="ident" id="identificacao">
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#10202a"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="ident__bg" role="img" aria-label="Viajante sentada no alto de uma montanha olhando o pôr do sol"></div>
   <div class="wrap">
     <div class="ident__content">
@@ -377,7 +383,7 @@
 
 <!-- ================= SOLUÇÃO ================= -->
 <section class="section section--cream" id="solucao">
-  <div class="divider divider--up" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 74C58 74 70 0 120 0S182 74 240 74Z" fill="#f7f5f1"/><path class="chev" d="M104 34l16 14 16-14"/></svg></div>
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#10202a"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap solution">
     <div class="solution__text">
       <span class="eyebrow">Se você se identificou</span>
@@ -545,6 +551,8 @@
       <p>Veja o que alunas e amigas contaram depois de aplicar o método.</p>
     </div>
     <div class="carousel">
+      <button class="carousel__btn carousel__btn--prev" type="button" data-dir="-1" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="carousel__btn carousel__btn--next" type="button" data-dir="1" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="carousel__track" id="carouselTrack">
         <figure class="shot"><img src="assets/depoimentos/depoimento-1.webp" alt="Depoimento da Camila: está adorando o curso, direto ao ponto" loading="lazy"><figcaption>Camila, aluna do curso</figcaption></figure>
         <figure class="shot"><img src="assets/depoimentos/depoimento-2.webp" alt="Depoimento da Paula: ganhou 9.000 pontos comprando uma geladeira" loading="lazy"><figcaption>Paula: 9.000 pontos numa geladeira</figcaption></figure>
@@ -553,10 +561,7 @@
         <figure class="shot"><img src="assets/depoimentos/depoimento-5.webp" alt="Depoimento da Shirlei: foram excelentes aulas" loading="lazy"><figcaption>Shirlei, aluna do curso</figcaption></figure>
         <figure class="shot"><img src="assets/depoimentos/depoimento-6.webp" alt="Depoimento da Helo: como eu não sabia disso antes?" loading="lazy"><figcaption>Helo: "Como eu não sabia disso antes?"</figcaption></figure>
       </div>
-      <div class="carousel__nav">
-        <button class="carousel__btn" type="button" data-dir="-1" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="carousel__btn" type="button" data-dir="1" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
+
     </div>
   </div>
 </section>
@@ -578,9 +583,9 @@
       <p>Em 2021, durante a pandemia, resolvi desvendar esse universo. Comecei a estudar por curiosidade, testar algumas possibilidades e, em poucos meses, consegui transformar os gastos que já tinha no dia a dia em passagens aéreas e hospedagens.</p>
       <p>Quando mostrei o bilhete emitido com essas estratégias, meu marido, que era contra a ideia no início, quase não acreditou! E olha que consegui esse feito sem ter um cartão top na época!</p>
       <div class="facts">
-        <div class="fact"><strong>2021</strong><span>começou a estudar milhas</span></div>
-        <div class="fact"><strong>Aviação</strong><span>já trabalhou na aviação comercial</span></div>
-        <div class="fact"><strong>Várias</strong><span>viagens em família por ano</span></div>
+        <div class="fact"><div class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/></svg></div><span>Começou a estudar milhas em 2021</span></div>
+        <div class="fact"><div class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div><span>Já trabalhou na aviação comercial</span></div>
+        <div class="fact"><div class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.3-4.5 3-4.5s4 2 4 4.5"/></svg></div><span>Viaja com a família várias vezes ao ano</span></div>
       </div>
       <p>Nos primeiros três anos, acumulei 800 mil milhas e hoje, com a experiência, consigo acumular essa quantidade a cada ano. Com as estratégias que ensino no curso, consigo emitir passagens aéreas para mim e minha família várias vezes ao ano, além de conseguir diárias gratuitas em hotéis.</p>
       <p>As pessoas ao meu redor perceberam que eu comecei a viajar mais e passaram a me pedir dicas. Foi daí que nasceu o Simplificando Milhas: da vontade de mostrar que viajar usando milhas é muito mais simples do que parece e que isso não é privilégio de um grupo de pessoas.</p>
@@ -592,7 +597,7 @@
 </section>
 
 <!-- ================= BÔNUS ================= -->
-<section class="section section--ink" id="bonus">
+<section class="section section--ink bonus-sec" id="bonus">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#ffffff"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
