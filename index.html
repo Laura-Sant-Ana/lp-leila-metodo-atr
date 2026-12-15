@@ -89,9 +89,7 @@
   .step--t .step__node::before{background:var(--teal)}
   .step--r .step__node::before{background:var(--orange)}
   .step__media{position:relative}
-  .step__media img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--radius);box-shadow:0 30px 60px -30px rgba(16,32,42,.45)}
-  .step__media::after{content:"";position:absolute;left:18px;right:18px;bottom:-14px;height:30px;border-radius:0 0 var(--radius) var(--radius);background:rgba(16,32,42,.06);z-index:-1}
-  .step__tag{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+  .step__tag{position:absolute;top:30px;left:30px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
   .step__letter{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
   .step--t .step__letter{color:#3a9fb0}
   .step--r .step__letter{color:var(--orange)}
@@ -194,8 +192,8 @@
 
   /* ---------- BÔNUS ---------- */
   .bonus-sec{isolation:isolate}
-  .bonus-sec::before{content:"";position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1555425774-6634a55aeb1f?w=2200&q=70&auto=format&fit=crop') center 45%/cover no-repeat;opacity:.6}
-  .bonus-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 45%,rgba(29,74,99,.55) 0%,rgba(16,32,42,.88) 60%,rgba(16,32,42,.97) 100%)}
+  .bonus-sec::before{content:"";position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1524747498723-abaf19314a4d?w=2200&q=70&auto=format&fit=crop') center 40%/cover no-repeat;opacity:.6}
+  .bonus-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 45%,rgba(29,74,99,.45) 0%,rgba(16,32,42,.85) 60%,rgba(16,32,42,.96) 100%)}
   .bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .bonus{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:14px 14px 34px}
   .bonus .extra__art{background:radial-gradient(circle at 30% 20%,#2a5a73 0%,#142a37 70%)}
@@ -314,6 +312,15 @@
     .faq details p{padding-right:10px}
     .faq summary{font-size:16px}
   }
+  /* ---------- Fotos estilo polaroid ---------- */
+  .polaroid{position:relative;background:#fff;padding:16px 16px 22px;border-radius:3px;box-shadow:0 2px 4px rgba(16,32,42,.08),0 24px 40px -18px rgba(16,32,42,.4);transform:rotate(-2.5deg);transition:transform .4s ease}
+  .step--reverse .polaroid{transform:rotate(2.5deg)}
+  .step--r .polaroid{transform:rotate(-1.5deg)}
+  .polaroid:hover{transform:rotate(0) scale(1.02)}
+  .polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6b46b,#ec9236 55%,#c97420);box-shadow:0 4px 8px rgba(0,0,0,.25);z-index:2}
+  .polaroid img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:2px;display:block}
+  @media (max-width:560px){.polaroid{padding:10px 10px 16px}.step__tag{top:22px;left:22px}}
+
   /* ---------- Roadmap animado ---------- */
   .roadmap__progress{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);clip-path:inset(0 0 calc((1 - var(--p,0)) * 100%) 0);background:linear-gradient(180deg,var(--blue),var(--teal) 50%,var(--orange));border-radius:3px;z-index:1}
   .step__node{transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease}
@@ -446,8 +453,10 @@
       <article class="step step--a">
         <div class="step__node"><span>A</span></div>
         <div class="step__media">
+          <div class="polaroid">
           <img src="assets/acumular.webp" alt="Casal planejando a viagem com notebook, celular e mapa" loading="lazy">
           <span class="step__tag">Etapa 1</span>
+          </div>
         </div>
         <div class="step__body">
           <span class="step__letter">A · Acumular</span>
@@ -466,8 +475,10 @@
       <article class="step step--t step--reverse">
         <div class="step__node"><span>T</span></div>
         <div class="step__media">
+          <div class="polaroid">
           <img src="assets/transferir.webp" alt="Mão segurando passaporte, passagens aéreas e óculos de sol" loading="lazy">
           <span class="step__tag">Etapa 2</span>
+          </div>
         </div>
         <div class="step__body">
           <span class="step__letter">T · Transferir</span>
@@ -485,8 +496,10 @@
       <article class="step step--r">
         <div class="step__node"><span>R</span></div>
         <div class="step__media">
-          <img src="https://images.unsplash.com/photo-1724432012418-4f6094a9339b?w=1200&q=80&auto=format&fit=crop" alt="Viajante de braços abertos à beira-mar" loading="lazy">
+          <div class="polaroid">
+          <img src="assets/resgatar.webp" alt="Viajante sorrindo e apontando para a Torre Eiffel, em Paris" loading="lazy" style="object-position:62% center">
           <span class="step__tag">Etapa 3</span>
+          </div>
         </div>
         <div class="step__body">
           <span class="step__letter">R · Resgatar</span>
