@@ -51,12 +51,24 @@
   .logo-pill img{height:64px;width:auto}
   .hero__content{text-align:center;padding:64px 0 120px}
   .hero__content .eyebrow{color:var(--orange-soft)}
-  .hero h1{font-size:clamp(38px,5.6vw,74px);font-weight:800;line-height:1.04;letter-spacing:-.035em;margin:22px auto 22px;max-width:15ch}
+  .hero h1{font-size:clamp(34px,4.6vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:22px auto 22px;max-width:23ch;text-wrap:balance}
   .hero h1 em{font-style:normal;color:var(--orange)}
   .hero__sub{font-size:clamp(17px,1.6vw,21px);font-weight:400;color:rgba(255,255,255,.86);max-width:40ch;margin:0 auto}
   .hero__sub strong{color:#fff;font-weight:700}
-  .video{position:relative;width:min(860px,100%);margin:48px auto 44px;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:#0b1820;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.18);outline-offset:8px}
-  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video{position:relative;width:min(380px,100%);margin:44px auto 44px;border-radius:var(--radius);overflow:hidden;aspect-ratio:9/16;background:#0b1820 url('assets/video-capa.webp') center/cover;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.18);outline-offset:8px}
+  .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+  .video__progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18);z-index:2}
+  .video__progress span{display:block;height:100%;width:0;background:var(--orange);transition:width .25s linear}
+  .video__overlay{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border:0;padding:0;background:rgba(10,24,33,.35);cursor:pointer;font-family:inherit;transition:opacity .25s ease}
+  .video__overlay.is-hidden{opacity:0;pointer-events:none}
+  .video__overlay.is-paused{background:rgba(10,24,33,.72);backdrop-filter:blur(3px)}
+  .video__card{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--orange);color:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);animation:pulse 1.8s ease-in-out infinite}
+  .video__overlay.is-paused .video__card{animation:none}
+  .video__title{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .video__icon{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+  .video__icon svg{width:30px;height:30px}
+  .video__sub{font-size:14px;font-weight:600;opacity:.95}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
   .hero__note{margin-top:18px;font-size:13px;color:rgba(255,255,255,.62)}
   .hero__note span{margin:0 8px;opacity:.5}
 
@@ -281,8 +293,9 @@
   @media (max-width:560px){
     .wrap{width:calc(100% - 32px)}
     .logo-pill img{height:50px}
+    .hero h1{font-size:31px;max-width:none}
     .hero__content{padding:44px 0 80px}
-    .video{margin:36px auto 34px;outline-offset:5px}
+    .video{width:min(330px,100%);margin:36px auto 34px;outline-offset:5px}
     .btn{width:100%;padding:19px 22px;font-size:14px}
     .method{padding:90px 0 80px}
     .step,.step--reverse{padding-left:62px}
@@ -361,8 +374,18 @@
       <h1>Viajar com milhas é <em>mais simples</em> do que você imagina.</h1>
       <p class="hero__sub">E você <strong>não precisa ser rico</strong> nem ter <strong>cartão Black!</strong></p>
 
-      <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/futHU9gRWmQ?rel=0&modestbranding=1" title="Apresentação do Método ATR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <div class="video" id="vsl">
+        <video id="vslVideo" src="assets/video-apresentacao.mp4" poster="assets/video-capa.webp" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="video__progress"><span id="vslBar"></span></div>
+        <button class="video__overlay is-start" id="vslOverlay" type="button" aria-label="Clique para ouvir o vídeo">
+          <span class="video__card">
+            <span class="video__title" id="vslTitle">Seu vídeo já começou</span>
+            <span class="video__icon" aria-hidden="true">
+              <svg id="vslIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+            </span>
+            <span class="video__sub" id="vslSub">Clique para ouvir</span>
+          </span>
+        </button>
       </div>
 
       <a href="https://sun.eduzz.com/89AQ2KB5WD" class="btn js-checkout">Quero descobrir onde estão minhas milhas
@@ -830,6 +853,31 @@
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll);
     update();
+  })();
+
+  // Vídeo: começa mudo; clique para ouvir desde o início; pausa avisa para continuar
+  (function(){
+    const v=document.getElementById('vslVideo'); if(!v) return;
+    const ov=document.getElementById('vslOverlay'), t=document.getElementById('vslTitle'), sub=document.getElementById('vslSub'), icon=document.getElementById('vslIcon'), bar=document.getElementById('vslBar');
+    const ICON_SOUND='<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>';
+    const ICON_PLAY='<path d="M7 4l13 8-13 8z" fill="currentColor"/>';
+    const ICON_REPLAY='<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>';
+    let started=false;
+    function show(state){
+      ov.className='video__overlay is-'+state;
+      if(state==='paused'){t.textContent='Você pausou o vídeo';sub.textContent='Clique para continuar assistindo';icon.innerHTML=ICON_PLAY;ov.setAttribute('aria-label','Continuar o vídeo');}
+      if(state==='ended'){t.textContent='O vídeo terminou';sub.textContent='Clique para assistir de novo';icon.innerHTML=ICON_REPLAY;ov.setAttribute('aria-label','Assistir de novo');}
+    }
+    function hide(){ov.classList.add('is-hidden');}
+    ov.addEventListener('click',()=>{
+      if(!started){started=true;v.loop=false;v.muted=false;v.currentTime=0;v.play();hide();return;}
+      if(v.ended){v.currentTime=0;}
+      v.play();hide();
+    });
+    v.addEventListener('click',()=>{ if(started && !v.paused){v.pause();} else ov.click(); });
+    v.addEventListener('pause',()=>{ if(started && !v.ended) show('paused'); });
+    v.addEventListener('ended',()=>{ if(started) show('ended'); });
+    v.addEventListener('timeupdate',()=>{ if(started && v.duration) bar.style.width=(v.currentTime/v.duration*100)+'%'; });
   })();
 </script>
 
