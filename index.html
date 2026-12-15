@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método ATR | Simplificando Milhas</title>
+<meta name="description" content="Viajar com milhas é mais simples do que você imagina. Aprenda o Método ATR: acumular, transferir e resgatar milhas, sem precisar de cartão Black.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3f86ad;
+    --blue-deep:#1d4a63;
+    --teal:#6cc1cf;
+    --orange:#ec9236;
+    --orange-soft:#f6b46b;
+    --ink:#10202a;
+    --text:#41525c;
+    --muted:#7d8c94;
+    --line:#dfe6ea;
+    --cream:#f7f5f1;
+    --white:#ffffff;
+    --radius:22px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+  .eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor;opacity:.7}
+
+  /* ---------- Botão ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:20px 38px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 34px -12px rgba(236,146,54,.75);transition:transform .25s ease, box-shadow .25s ease, background .25s ease}
+  .btn:hover{transform:translateY(-2px);background:#f39f45;box-shadow:0 20px 40px -12px rgba(236,146,54,.85)}
+  .btn svg{width:18px;height:18px;transition:transform .25s ease}
+  .btn:hover svg{transform:translateX(4px)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;isolation:isolate}
+  .hero__bg{position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1716438168240-9975fda5a331?w=2200&q=80&auto=format&fit=crop') center 60%/cover no-repeat;transform:scale(1.05);animation:slowzoom 24s ease-in-out infinite alternate}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+      linear-gradient(180deg, rgba(10,24,33,.55) 0%, rgba(10,24,33,.35) 35%, rgba(10,24,33,.82) 100%),
+      radial-gradient(ellipse at 50% 30%, rgba(29,74,99,.15), rgba(10,24,33,.5))}
+  @keyframes slowzoom{to{transform:scale(1.12)}}
+  .hero__top{display:flex;justify-content:center;padding-top:34px}
+  .logo-pill{background:rgba(255,255,255,.96);padding:10px 22px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+  .logo-pill img{height:44px;width:auto}
+  .hero__content{text-align:center;padding:64px 0 120px}
+  .hero__content .eyebrow{color:var(--orange-soft)}
+  .hero h1{font-size:clamp(38px,5.6vw,74px);font-weight:800;line-height:1.04;letter-spacing:-.035em;margin:22px auto 22px;max-width:15ch}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero__sub{font-size:clamp(17px,1.6vw,21px);font-weight:400;color:rgba(255,255,255,.86);max-width:40ch;margin:0 auto}
+  .hero__sub strong{color:#fff;font-weight:700}
+  .video{position:relative;width:min(860px,100%);margin:48px auto 44px;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:#0b1820;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.18);outline-offset:8px}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero__note{margin-top:18px;font-size:13px;color:rgba(255,255,255,.62)}
+  .hero__note span{margin:0 8px;opacity:.5}
+
+  /* ---------- TARJA ---------- */
+  .strip{background:var(--ink);color:#fff;overflow:hidden;border-block:1px solid rgba(255,255,255,.06)}
+  .strip__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+  .strip:hover .strip__track{animation-play-state:paused}
+  .strip__group{display:flex;align-items:center}
+  .strip__item{display:flex;align-items:center;gap:14px;padding:24px 34px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .strip__item svg{width:22px;height:22px;flex:none;color:var(--orange)}
+  .strip__dot{width:6px;height:6px;border-radius:50%;background:var(--teal);opacity:.6}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.strip__track,.hero__bg{animation:none}}
+
+  /* ---------- MÉTODO / ROADMAP ---------- */
+  .method{padding:130px 0 110px;background:var(--cream)}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 90px}
+  .section-head .eyebrow{color:var(--blue)}
+  .section-head h2{font-size:clamp(32px,4vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:18px 0 18px}
+  .section-head h2 em{font-style:normal;color:var(--orange)}
+  .section-head p{font-size:18px;color:var(--text)}
+
+  .roadmap{position:relative}
+  .roadmap::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--line) 6%,var(--line) 94%,transparent)}
+  .step{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center;padding:20px 0 70px}
+  .step:last-child{padding-bottom:10px}
+  .step__node{position:absolute;left:50%;top:calc(50% - 25px);transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px var(--cream),0 0 0 11px var(--line);display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;z-index:2}
+  .step__node::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--blue)}
+  .step__node span{position:relative}
+  .step--t .step__node::before{background:var(--teal)}
+  .step--r .step__node::before{background:var(--orange)}
+  .step__media{position:relative}
+  .step__media img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--radius);box-shadow:0 30px 60px -30px rgba(16,32,42,.45)}
+  .step__media::after{content:"";position:absolute;left:18px;right:18px;bottom:-14px;height:30px;border-radius:0 0 var(--radius) var(--radius);background:rgba(16,32,42,.06);z-index:-1}
+  .step__tag{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+  .step__letter{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  .step--t .step__letter{color:#3a9fb0}
+  .step--r .step__letter{color:var(--orange)}
+  .step h3{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1;margin:10px 0 14px}
+  .step__lead{font-size:17px;margin-bottom:22px}
+  .step ul{list-style:none;display:grid;gap:12px}
+  .step li{position:relative;padding-left:30px;font-size:16px}
+  .step li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+  .step li strong{color:var(--ink)}
+  .step--reverse .step__media{order:2}
+  .step--reverse .step__body{order:1;text-align:right}
+  .step--reverse li{padding-left:0;padding-right:30px}
+  .step--reverse li::before{left:auto;right:0}
+
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:80px}
+  .extra{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px}
+  .extra__icon{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(63,134,173,.1);color:var(--blue)}
+  .extra__icon svg{width:24px;height:24px}
+  .extra h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .extra p{font-size:15px}
+  .method__cta{text-align:center;margin-top:70px}
+  .method__cta p{margin-top:16px;font-size:14px;color:var(--muted)}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:900px){
+    .roadmap::before{left:29px}
+    .step,.step--reverse{grid-template-columns:1fr;gap:28px;padding:0 0 70px 80px}
+    .step__node{left:29px;top:0;transform:translate(-50%,0)}
+    .step--reverse .step__media{order:0}
+    .step--reverse .step__body{text-align:left}
+    .step--reverse li{padding-left:30px;padding-right:0}
+    .step--reverse li::before{left:0;right:auto}
+    .extras{grid-template-columns:1fr}
+    .section-head{margin-bottom:60px}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    .logo-pill img{height:36px}
+    .hero__content{padding:44px 0 80px}
+    .video{margin:36px auto 34px;outline-offset:5px}
+    .btn{width:100%;padding:19px 22px;font-size:14px}
+    .method{padding:90px 0 80px}
+    .step,.step--reverse{padding-left:62px}
+    .roadmap::before,.step__node{left:22px}
+    .step__node{width:46px;height:46px;font-size:17px;box-shadow:0 0 0 7px var(--cream),0 0 0 8px var(--line)}
+    .strip__item{padding:20px 24px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero__bg" role="img" aria-label="Casal de viajantes no alto de uma montanha ao pôr do sol"></div>
+  <div class="wrap">
+    <div class="hero__top">
+      <div class="logo-pill"><img src="assets/logo.webp" alt="Simplificando Milhas"></div>
+    </div>
+    <div class="hero__content">
+      <span class="eyebrow">Método ATR · Simplificando Milhas</span>
+      <h1>Viajar com milhas é <em>mais simples</em> do que você imagina.</h1>
+      <p class="hero__sub">E você <strong>não precisa ser rico</strong> nem ter <strong>cartão Black!</strong></p>
+
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/futHU9gRWmQ?rel=0&modestbranding=1" title="Apresentação do Método ATR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <a href="#oferta" class="btn">Quero descobrir onde estão minhas milhas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="hero__note">Acesso por 1 ano<span>•</span>Garantia de 7 dias<span>•</span>Aula particular de bônus</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TARJA ================= -->
+<section class="strip" aria-label="Diferenciais do curso">
+  <div class="strip__track">
+    <!-- o grupo é repetido para o loop ficar contínuo -->
+    <div class="strip__group">
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Direto ao ponto</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Sem perda de dinheiro</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Comece a aplicar o método imediatamente</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M4 4l16 16"/></svg>Não precisa de cartão Black</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Simples de entender e aplicar</div><span class="strip__dot"></span>
+    </div>
+    <div class="strip__group" aria-hidden="true">
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Direto ao ponto</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Sem perda de dinheiro</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Comece a aplicar o método imediatamente</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M4 4l16 16"/></svg>Não precisa de cartão Black</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Simples de entender e aplicar</div><span class="strip__dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÉTODO ATR (ROADMAP) ================= -->
+<section class="method" id="metodo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Como ele funciona por dentro</span>
+      <h2>O caminho completo do <em>Método ATR</em></h2>
+      <p>Um jeito simples e prático de acumular, transferir e resgatar milhas, mesmo tendo a rotina de uma pessoa comum. São quase 3 horas de curso, sem enrolação nem mimimi.</p>
+    </div>
+
+    <div class="roadmap">
+
+      <!-- A -->
+      <article class="step step--a">
+        <div class="step__node"><span>A</span></div>
+        <div class="step__media">
+          <img src="https://images.unsplash.com/photo-1771967141989-0b83c1811947?w=1200&q=80&auto=format&fit=crop" alt="Viajante sentada em uma pedra diante de montanhas e um rio" loading="lazy">
+          <span class="step__tag">Etapa 1</span>
+        </div>
+        <div class="step__body">
+          <span class="step__letter">A · Acumular</span>
+          <h3>Ganhe milhas com o que você já gasta</h3>
+          <p class="step__lead">Você vai passar a enxergar milhas por toda parte.</p>
+          <ul>
+            <li>Como ganhar pontos e milhas no <strong>mercado, na farmácia, no Uber, no posto</strong> e até em alguns restaurantes</li>
+            <li>Os principais macetes dos "Shoppings de Pontos"</li>
+            <li>Onde e em quais programas criar contas, sem ficar perdido</li>
+            <li>Os cuidados necessários nessa etapa</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- T -->
+      <article class="step step--t step--reverse">
+        <div class="step__node"><span>T</span></div>
+        <div class="step__media">
+          <img src="https://images.unsplash.com/photo-1546465230-b8fa9c7c9f19?w=1200&q=80&auto=format&fit=crop" alt="Viajante em um barco atravessando um cânion" loading="lazy">
+          <span class="step__tag">Etapa 2</span>
+        </div>
+        <div class="step__body">
+          <span class="step__letter">T · Transferir</span>
+          <h3>Multiplique seus pontos na hora certa</h3>
+          <p class="step__lead">É aqui que 10 mil pontos podem virar 18 mil milhas.</p>
+          <ul>
+            <li>A hora certa de transferir, <strong>aproveitando os bônus</strong></li>
+            <li>Quando uma transferência realmente vale a pena</li>
+            <li>Quando vale investir na compra de milheiros e quando não vale</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- R -->
+      <article class="step step--r">
+        <div class="step__node"><span>R</span></div>
+        <div class="step__media">
+          <img src="https://images.unsplash.com/photo-1724432012418-4f6094a9339b?w=1200&q=80&auto=format&fit=crop" alt="Viajante de braços abertos à beira-mar" loading="lazy">
+          <span class="step__tag">Etapa 3</span>
+        </div>
+        <div class="step__body">
+          <span class="step__letter">R · Resgatar</span>
+          <h3>Transforme milhas em viagens</h3>
+          <p class="step__lead">Passagem internacional por <strong>menos da metade</strong> do valor.</p>
+          <ul>
+            <li>Como emitir bilhetes aéreos com milhas</li>
+            <li>Os melhores lugares para buscar passagens mais baratas</li>
+            <li>Como se hospedar usando milhas</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="extras">
+      <div class="extra">
+        <div class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <div><h4>Módulo anti-pegadinhas</h4><p>Macetes, dicas e orientações para evitar as famosas "pegadinhas" do mundo das milhas.</p></div>
+      </div>
+      <div class="extra">
+        <div class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <div><h4>O cartão certo pra você</h4><p>Descubra qual cartão de crédito faz mais sentido para a sua realidade e seus objetivos.</p></div>
+      </div>
+    </div>
+
+    <div class="method__cta">
+      <a href="#oferta" class="btn">Quero descobrir onde estão minhas milhas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p>Garantia de 7 dias · 1 ano de acesso</p>
+    </div>
+  </div>
+</section>
+
+<!-- Próximas seções: identificação, prova, quem ensina, bônus, oferta (#oferta), FAQ, fechamento -->
+
+</body>
+</html>
