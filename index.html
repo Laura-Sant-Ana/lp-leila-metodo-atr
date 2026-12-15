@@ -139,7 +139,8 @@
   .ident__list li::before{content:"";position:absolute;left:0;top:19px;width:22px;height:22px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/14px no-repeat}
 
   /* ---------- SOLUÇÃO ---------- */
-  .solution{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+  .solution{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .solution__photo{order:-1}
   .solution__text h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:18px 0 26px}
   .solution__text h2 em{font-style:normal;color:var(--orange)}
   .solution__text p{font-size:17px;margin-bottom:18px}
@@ -153,7 +154,7 @@
   .conv small{grid-column:1/-1;font-size:13px;color:var(--muted)}
   .conv__note{font-size:14px!important;color:var(--muted);margin-top:14px}
   .solution__photo{display:flex;justify-content:center}
-  .solution__photo img{width:min(460px,100%);transform:rotate(3deg);transition:transform .4s ease;filter:drop-shadow(0 30px 40px rgba(16,32,42,.18))}
+  .solution__photo img{width:min(460px,100%);transform:rotate(-3deg);transition:transform .4s ease;filter:drop-shadow(0 30px 40px rgba(16,32,42,.18))}
   .solution__photo img:hover{transform:rotate(0deg) scale(1.02)}
 
   /* ---------- DEPOIMENTOS ---------- */
@@ -201,6 +202,7 @@
   .offer__list{list-style:none;text-align:left;margin:30px 0 32px;display:grid;gap:0}
   .offer__list li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px dashed var(--line);font-size:16px;color:var(--ink)}
   .offer__list li span:last-child{color:var(--muted);white-space:nowrap;text-decoration:line-through}
+  .offer__list li span.incl{text-decoration:none;color:var(--blue);font-weight:600}
   .offer__from{font-size:16px;color:var(--muted)}
   .offer__from s{font-weight:700}
   .offer__price{font-size:clamp(56px,7vw,84px);font-weight:900;letter-spacing:-.05em;color:var(--ink);line-height:1;margin:8px 0 6px}
@@ -210,7 +212,7 @@
   .offer__secure{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--muted)}
   .offer__secure svg{width:15px;height:15px}
   .guarantee{border-radius:32px;padding:52px 44px;background:var(--ink);color:rgba(255,255,255,.78);display:flex;flex-direction:column;justify-content:center}
-  .seal{width:120px;height:120px;margin-bottom:28px}
+  .seal{width:140px;height:140px;margin-bottom:28px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
   .guarantee h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.12;color:#fff;margin-bottom:16px}
   .guarantee h3 em{font-style:normal;color:var(--orange)}
   .guarantee p{font-size:16px}
@@ -249,6 +251,14 @@
 
   .footer{background:#0a161d;color:rgba(255,255,255,.5);text-align:center;padding:34px 0;font-size:13px}
   .footer img{height:34px;margin:0 auto 14px;background:#fff;border-radius:999px;padding:4px 12px;box-sizing:content-box}
+
+  /* ---------- Divisórias com seta ---------- */
+  .section,.method,.ident,.closing{position:relative}
+  .divider{position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:240px;height:74px;z-index:5;pointer-events:none}
+  .divider--up{top:auto;bottom:calc(100% - 1px)}
+  .divider svg{width:100%;height:100%;display:block;overflow:visible}
+  .divider .chev{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:560px){.divider{width:170px;height:54px}}
 
   /* ---------- Responsivo ---------- */
   @media (max-width:900px){
@@ -316,7 +326,7 @@
         <iframe src="https://www.youtube-nocookie.com/embed/futHU9gRWmQ?rel=0&modestbranding=1" title="Apresentação do Método ATR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>
 
-      <a href="#oferta" class="btn">Quero descobrir onde estão minhas milhas
+      <a href="https://sun.eduzz.com/89AQ2KB5WD" class="btn js-checkout">Quero descobrir onde estão minhas milhas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <p class="hero__note">Acesso por 1 ano<span>•</span>Garantia de 7 dias<span>•</span>Aula particular de bônus</p>
@@ -347,6 +357,7 @@
 
 <!-- ================= IDENTIFICAÇÃO ================= -->
 <section class="ident" id="identificacao">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#10202a"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="ident__bg" role="img" aria-label="Viajante sentada no alto de uma montanha olhando o pôr do sol"></div>
   <div class="wrap">
     <div class="ident__content">
@@ -366,6 +377,7 @@
 
 <!-- ================= SOLUÇÃO ================= -->
 <section class="section section--cream" id="solucao">
+  <div class="divider divider--up" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 74C58 74 70 0 120 0S182 74 240 74Z" fill="#f7f5f1"/><path class="chev" d="M104 34l16 14 16-14"/></svg></div>
   <div class="wrap solution">
     <div class="solution__text">
       <span class="eyebrow">Se você se identificou</span>
@@ -388,6 +400,7 @@
 
 <!-- ================= MÉTODO ATR (ROADMAP) ================= -->
 <section class="method" id="metodo">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#f7f5f1"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Como ele funciona por dentro</span>
@@ -513,7 +526,7 @@
     </div>
 
     <div class="method__cta">
-      <a href="#oferta" class="btn">Quero descobrir onde estão minhas milhas
+      <a href="https://sun.eduzz.com/89AQ2KB5WD" class="btn js-checkout">Quero descobrir onde estão minhas milhas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <p>Garantia de 7 dias · 1 ano de acesso</p>
@@ -524,6 +537,7 @@
 
 <!-- ================= PROVA / DEPOIMENTOS ================= -->
 <section class="section section--cream" id="depoimentos">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#ffffff"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Prova de que funciona</span>
@@ -549,6 +563,7 @@
 
 <!-- ================= QUEM ENSINA ================= -->
 <section class="section section--white" id="quem-sou-eu">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#f7f5f1"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap about">
     <div class="about__photo">
       <img src="assets/leila.webp" alt="Leila, criadora do Método ATR, em viagem à beira de uma piscina com palmeiras" loading="lazy">
@@ -578,6 +593,7 @@
 
 <!-- ================= BÔNUS ================= -->
 <section class="section section--ink" id="bonus">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#ffffff"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Bônus exclusivos</span>
@@ -632,6 +648,7 @@
 
 <!-- ================= OFERTA ================= -->
 <section class="section section--cream" id="oferta">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#10202a"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Sua vaga</span>
@@ -644,25 +661,18 @@
           <li><span>Curso Método ATR completo</span><span>R$ 297</span></li>
           <li><span>Aula particular de 1 hora</span><span>R$ 500</span></li>
           <li><span>1 mês no Grupo Alertas do Milhão</span><span>R$ 150</span></li>
-          <li><span>1 ano de acesso às aulas</span><span>incluso</span></li>
+          <li><span>1 ano de acesso às aulas</span><span class="incl">incluso</span></li>
         </ul>
         <div class="offer__from">De <s>R$ 947,00</s> por apenas</div>
         <div class="offer__price"><small>R$</small>197</div>
         <div class="offer__note">1 ano de acesso · garantia de 7 dias</div>
-        <a href="#CHECKOUT" class="btn js-checkout">Quero descobrir onde estão minhas milhas
+        <a href="https://sun.eduzz.com/89AQ2KB5WD" class="btn js-checkout">Quero descobrir onde estão minhas milhas
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <div class="offer__secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra 100% segura</div>
       </div>
       <div class="guarantee">
-        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs>
-          <circle cx="60" cy="60" r="58" fill="#ec9236"/>
-          <circle cx="60" cy="60" r="50" fill="none" stroke="#10202a" stroke-width="1.5" stroke-dasharray="2 4"/>
-          <text font-family="Inter,sans-serif" font-size="10" font-weight="800" letter-spacing="3" fill="#10202a"><textPath href="#ring">GARANTIA · GARANTIA · GARANTIA ·</textPath></text>
-          <text x="60" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="34" font-weight="900" fill="#10202a">7</text>
-          <text x="60" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" letter-spacing="2" fill="#10202a">DIAS</text>
-        </svg>
+        <img class="seal" src="assets/selo-garantia-7-dias.webp" alt="Selo de garantia de 7 dias" loading="lazy">
         <h3>Garantia de <em>7 dias</em>. Seu risco é zero.</h3>
         <p>Se nesse prazo você perceber que o curso não atende às suas expectativas, pode pedir o reembolso conforme as condições da plataforma. Sem perguntas e sem tentativas de convencer você do contrário. Respeito a sua decisão.</p>
       </div>
@@ -672,6 +682,7 @@
 
 <!-- ================= FAQ ================= -->
 <section class="section section--white" id="duvidas">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#f7f5f1"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Dúvidas frequentes</span>
@@ -692,6 +703,7 @@
 
 <!-- ================= FECHAMENTO ================= -->
 <section class="closing" id="fechamento">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#ffffff"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <span class="eyebrow">Agora é com você</span>
     <h2>As milhas estão em toda parte. <em>Você só não estava vendo.</em></h2>
@@ -716,7 +728,7 @@
       </ul>
       <div class="closing__price">Tudo isso por <strong>R$ 197</strong></div>
       <div class="closing__guar">🛡️ Garantia de 7 dias. Não gostou? Devolvo seu dinheiro, sem perguntas.</div>
-      <a href="#CHECKOUT" class="btn js-checkout">Quero descobrir onde estão minhas milhas
+      <a href="https://sun.eduzz.com/89AQ2KB5WD" class="btn js-checkout">Quero descobrir onde estão minhas milhas
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -732,7 +744,7 @@
 
 <script>
   // Link do checkout: troque aqui uma única vez
-  const CHECKOUT_URL = '#CHECKOUT';
+  const CHECKOUT_URL = 'https://sun.eduzz.com/89AQ2KB5WD';
   document.querySelectorAll('.js-checkout').forEach(a => a.href = CHECKOUT_URL);
 
   // Carrossel de depoimentos
