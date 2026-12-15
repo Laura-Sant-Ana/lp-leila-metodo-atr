@@ -31,7 +31,6 @@
   a{color:inherit}
   .wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-  .eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor;opacity:.7}
 
   /* ---------- Botão ---------- */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:20px 38px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 34px -12px rgba(236,146,54,.75);transition:transform .25s ease, box-shadow .25s ease, background .25s ease}
@@ -127,12 +126,17 @@
   .section--ink .section-head .eyebrow{color:var(--orange-soft)}
 
   /* ---------- IDENTIFICAÇÃO ---------- */
-  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .pain{position:relative;background:var(--cream);border-radius:var(--radius);padding:34px 30px 30px;transition:background .3s ease, transform .3s ease}
-  .pain:hover{background:#fff;transform:translateY(-3px);box-shadow:0 24px 44px -28px rgba(16,32,42,.3)}
-  .pain__icon{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--blue);margin-bottom:22px;box-shadow:0 6px 16px -8px rgba(16,32,42,.2)}
-  .pain__icon svg{width:22px;height:22px}
-  .pain p{font-size:18px;font-weight:600;line-height:1.45;color:var(--ink)}
+  .ident{position:relative;padding:130px 0;color:#fff;overflow:hidden;isolation:isolate}
+  .ident__bg{position:absolute;inset:0;z-index:-2;background:url('assets/identificacao.webp') 70% center/cover no-repeat}
+  .ident::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,24,33,.88) 0%,rgba(10,24,33,.7) 38%,rgba(10,24,33,.15) 62%,rgba(10,24,33,0) 100%)}
+  .ident__content{max-width:560px}
+  .ident .eyebrow{color:var(--orange-soft)}
+  .ident h2{font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:16px 0 34px}
+  .ident h2 em{font-style:normal;color:var(--orange)}
+  .ident__list{list-style:none;display:grid;gap:0}
+  .ident__list li{position:relative;padding:16px 0 16px 38px;font-size:18px;font-weight:500;line-height:1.45;color:rgba(255,255,255,.92);border-bottom:1px solid rgba(255,255,255,.14)}
+  .ident__list li:last-child{border-bottom:0}
+  .ident__list li::before{content:"";position:absolute;left:0;top:19px;width:22px;height:22px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/14px no-repeat}
 
   /* ---------- SOLUÇÃO ---------- */
   .solution{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
@@ -140,16 +144,17 @@
   .solution__text h2 em{font-style:normal;color:var(--orange)}
   .solution__text p{font-size:17px;margin-bottom:18px}
   .solution__text .eyebrow{color:var(--blue)}
-  .proofs{display:grid;gap:18px}
-  .proof{position:relative;border-radius:var(--radius);padding:32px 32px 30px;color:#fff;overflow:hidden;isolation:isolate}
-  .proof::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover}
-  .proof::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(16,32,42,.92),rgba(16,32,42,.55))}
-  .proof__from{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-  .proof__to{display:flex;align-items:baseline;gap:12px;margin:8px 0 6px}
-  .proof__to strong{font-size:clamp(40px,4.4vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--orange)}
-  .proof__to span{font-size:18px;font-weight:700}
-  .proof p{font-size:15px;color:rgba(255,255,255,.8)}
-  .proofs small{font-size:13px;color:var(--muted);padding-left:6px}
+  .conv__intro{font-weight:600;color:var(--ink);margin:30px 0 14px!important}
+  .conv{list-style:none;display:grid;gap:12px}
+  .conv li{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;column-gap:14px;row-gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px}
+  .conv span{font-size:16px;color:var(--text)}
+  .conv i{font-style:normal;font-size:20px;font-weight:700;color:var(--orange)}
+  .conv strong{font-size:22px;font-weight:900;letter-spacing:-.02em;color:var(--orange)}
+  .conv small{grid-column:1/-1;font-size:13px;color:var(--muted)}
+  .conv__note{font-size:14px!important;color:var(--muted);margin-top:14px}
+  .solution__photo{display:flex;justify-content:center}
+  .solution__photo img{width:min(460px,100%);transform:rotate(3deg);transition:transform .4s ease;filter:drop-shadow(0 30px 40px rgba(16,32,42,.18))}
+  .solution__photo img:hover{transform:rotate(0deg) scale(1.02)}
 
   /* ---------- DEPOIMENTOS ---------- */
   .carousel{position:relative}
@@ -271,14 +276,18 @@
   }
   @media (max-width:900px){
     .section{padding:90px 0}
-    .pains{grid-template-columns:1fr 1fr}
+    .ident::after{background:linear-gradient(90deg,rgba(10,24,33,.9) 0%,rgba(10,24,33,.72) 60%,rgba(10,24,33,.4) 100%)}
     .solution,.about,.offer,.bonus-grid{grid-template-columns:1fr;gap:44px}
     .about__photo{position:relative;top:0;max-width:440px;margin:0 auto}
     .about__card{right:16px}
   }
   @media (max-width:560px){
-    .pains{grid-template-columns:1fr}
-    .pain{padding:26px 24px}
+    .ident{padding:90px 0}
+    .conv li{grid-template-columns:auto 1fr;padding:14px 18px}
+    .conv span{grid-column:1/-1}
+    .conv strong{font-size:20px}
+    .ident__bg{background-position:78% center}
+    .ident__list li{font-size:16px}
     .facts{grid-template-columns:1fr}
     .shot{flex-basis:82%}
     .offer__card,.guarantee{padding:38px 26px}
@@ -337,37 +346,20 @@
 </section>
 
 <!-- ================= IDENTIFICAÇÃO ================= -->
-<section class="section section--white" id="identificacao">
+<section class="ident" id="identificacao">
+  <div class="ident__bg" role="img" aria-label="Viajante sentada no alto de uma montanha olhando o pôr do sol"></div>
   <div class="wrap">
-    <div class="section-head">
+    <div class="ident__content">
       <span class="eyebrow">Você se identifica?</span>
       <h2>Talvez algo assim passe pela <em>sua cabeça</em></h2>
-    </div>
-    <div class="pains">
-      <div class="pain">
-        <div class="pain__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></div>
-        <p>Acha que milhas são complicadas e não sabe por onde começar?</p>
-      </div>
-      <div class="pain">
-        <div class="pain__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
-        <p>Pensa que precisa gastar muito no cartão ou ter um cartão Black?</p>
-      </div>
-      <div class="pain">
-        <div class="pain__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-        <p>Tem medo de perder dinheiro com assinatura de clubes e nem sabe direito pra que funciona?</p>
-      </div>
-      <div class="pain">
-        <div class="pain__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
-        <p>Quer viajar mais, mas acha que passagens e hospedagens são muito caras?</p>
-      </div>
-      <div class="pain">
-        <div class="pain__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
-        <p>Tem milhas paradas vencendo ou não sabe o que fazer com elas?</p>
-      </div>
-      <div class="pain">
-        <div class="pain__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <p>Vê pessoas viajando e não entende como conseguem?</p>
-      </div>
+      <ul class="ident__list">
+        <li>Acha que milhas são complicadas e não sabe por onde começar?</li>
+        <li>Pensa que precisa gastar muito no cartão ou ter um cartão Black?</li>
+        <li>Tem medo de perder dinheiro com assinatura de clubes e nem sabe direito pra que funciona?</li>
+        <li>Quer viajar mais, mas acha que passagens e hospedagens são muito caras?</li>
+        <li>Tem milhas paradas vencendo ou não sabe o que fazer com elas?</li>
+        <li>Vê pessoas viajando e não entende como conseguem?</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -381,19 +373,15 @@
       <p>Também não precisa ter um cartão Black (ainda) nem gastar uma fortuna para começar.</p>
       <p>Eu também já achei que esse universo era complicado e que milhas eram coisa para quem entendia muito do assunto. Até descobrir que era possível aproveitar os gastos que eu já tinha no dia a dia para viajar mais e economizar dinheiro.</p>
       <p>Foi assim que nasceu o <strong>Método ATR</strong>: um jeito simples e prático de acumular, transferir e resgatar milhas, mesmo tendo a rotina de uma pessoa comum.</p>
+      <p class="conv__intro">Pra você ter uma ideia do que é possível:</p>
+      <ul class="conv">
+        <li><span>R$ 300 em uma compra de farmácia</span><i aria-hidden="true">→</i><strong>5.700 milhas</strong><small>aproveitando uma campanha</small></li>
+        <li><span>10 mil pontos do cartão</span><i aria-hidden="true">→</i><strong>18 mil milhas</strong><small>com um bônus de 80% na transferência</small></li>
+      </ul>
+      <p class="conv__note">E isso é só uma pontinha do que dá pra fazer quando você sabe onde olhar.</p>
     </div>
-    <div class="proofs">
-      <div class="proof" style="--bg:url('https://images.unsplash.com/photo-1724432012418-4f6094a9339b?w=900&q=70&auto=format&fit=crop')">
-        <div class="proof__from">Compra de farmácia de R$ 300</div>
-        <div class="proof__to"><strong>5.700</strong><span>milhas</span></div>
-        <p>aproveitando uma campanha</p>
-      </div>
-      <div class="proof" style="--bg:url('https://images.unsplash.com/photo-1546465230-b8fa9c7c9f19?w=900&q=70&auto=format&fit=crop')">
-        <div class="proof__from">10 mil pontos do cartão</div>
-        <div class="proof__to"><strong>18 mil</strong><span>milhas</span></div>
-        <p>com um bônus de 80% na transferência</p>
-      </div>
-      <small>E isso é só uma pontinha do que dá pra fazer quando você sabe onde olhar.</small>
+    <div class="solution__photo">
+      <img src="assets/leila-polaroid.webp" alt="Leila e o marido em viagem, no mar com peixes" loading="lazy">
     </div>
   </div>
 </section>
@@ -472,8 +460,8 @@
       <article class="extra">
         <div class="extra__art">
           <span class="extra__badge">Módulo extra</span>
-          <!-- Ilustração: bilhete aéreo com anzol (pegadinha) + lupa + escudo -->
-          <svg viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Ilustração: bilhete aéreo + lupa com escudo -->
+          <svg viewBox="15 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <!-- bilhete -->
             <g stroke="#f4efe6" stroke-width="5">
               <path d="M62 52h150a10 10 0 0 1 10 10v12a14 14 0 0 0 0 28v12a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10v-12a14 14 0 0 0 0-28V62a10 10 0 0 1 10-10z"/>
@@ -481,12 +469,6 @@
               <path d="M76 82h60M76 98h40"/>
             </g>
             <path d="M188 78l14 8-14 8-3-4 6-4-6-4z" fill="#ec9236"/>
-            <!-- anzol pendurado -->
-            <g stroke="#f4efe6" stroke-width="5">
-              <path d="M110 18v22"/>
-              <path d="M110 40v12c0 8 12 8 12 0v-4"/>
-            </g>
-            <path d="M118 46l6-4 1 7z" fill="#f4efe6"/>
             <!-- lupa -->
             <g stroke="#f4efe6" stroke-width="5">
               <circle cx="232" cy="118" r="26" fill="#10202a"/>
@@ -497,7 +479,6 @@
             <path d="M226 118l4 4 8-8" stroke="#10202a" stroke-width="4"/>
             <!-- brilho -->
             <path d="M268 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ec9236"/>
-            <circle cx="40" cy="132" r="4" fill="#6cc1cf"/>
           </svg>
         </div>
         <h4>Módulo anti-pegadinhas</h4>
@@ -506,8 +487,8 @@
       <article class="extra">
         <div class="extra__art">
           <span class="extra__badge">Módulo extra</span>
-          <!-- Ilustração: cartões empilhados + check + aviãozinho -->
-          <svg viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Ilustração: cartões empilhados + check -->
+          <svg viewBox="22 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <!-- cartão de trás -->
             <g stroke="#f4efe6" stroke-width="5" opacity=".45">
               <rect x="70" y="34" width="140" height="88" rx="12" transform="rotate(-8 140 78)"/>
@@ -522,9 +503,6 @@
             <!-- selo check -->
             <circle cx="236" cy="66" r="22" fill="#ec9236"/>
             <path d="M226 66l7 7 13-13" stroke="#10202a" stroke-width="5"/>
-            <!-- aviãozinho com rastro -->
-            <path d="M40 150c18-8 30-30 38-58" stroke="#6cc1cf" stroke-width="3" stroke-dasharray="3 9"/>
-            <path d="M80 70l14 10-4 3-12-6-5 5 3 7-3 2-6-8-9-2 1-4 8 0 4-6-5-11 4-1z" fill="#f4efe6"/>
             <!-- brilho -->
             <path d="M278 120l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ec9236"/>
           </svg>
