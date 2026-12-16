@@ -41,7 +41,7 @@
 
   /* ---------- HERO ---------- */
   .hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;isolation:isolate}
-  .hero__bg{position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1716438168240-9975fda5a331?w=2200&q=80&auto=format&fit=crop') center 60%/cover no-repeat;transform:scale(1.05);animation:slowzoom 24s ease-in-out infinite alternate}
+  .hero__bg{position:absolute;inset:0;z-index:-2;background:url('assets/hero.webp') 74% 55%/cover no-repeat;transform-origin:75% 60%;transform:scale(1.05);animation:slowzoom 24s ease-in-out infinite alternate}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
       linear-gradient(180deg, rgba(10,24,33,.55) 0%, rgba(10,24,33,.35) 35%, rgba(10,24,33,.82) 100%),
       radial-gradient(ellipse at 50% 30%, rgba(29,74,99,.15), rgba(10,24,33,.5))}
@@ -296,6 +296,7 @@
     .wrap{width:calc(100% - 32px)}
     .logo-pill img{height:50px}
     .hero h1{font-size:31px;max-width:none}
+    .hero__bg{background-position:82% 55%}
     .hero__content{padding:44px 0 80px}
     .video{width:min(330px,100%);margin:36px auto 34px;outline-offset:5px}
     .btn{width:100%;padding:19px 22px;font-size:14px}
@@ -366,7 +367,7 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="hero__bg" role="img" aria-label="Casal de viajantes no alto de uma montanha ao pôr do sol"></div>
+  <div class="hero__bg" role="img" aria-label="Dois viajantes comemorando no alto de uma montanha com vista para um lago"></div>
   <div class="wrap">
     <div class="hero__top">
       <div class="logo-pill"><img src="assets/logo.webp" alt="Simplificando Milhas"></div>
