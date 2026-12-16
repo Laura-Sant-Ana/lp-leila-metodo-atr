@@ -41,11 +41,11 @@
 
   /* ---------- HERO ---------- */
   .hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;isolation:isolate}
-  .hero__bg{position:absolute;inset:0;z-index:-2;background:url('assets/hero.webp') 74% 55%/cover no-repeat;transform-origin:75% 60%;transform:scale(1.05);animation:slowzoom 24s ease-in-out infinite alternate}
+  .hero__bg{position:absolute;inset:0;z-index:-2;background:url('assets/hero.webp') right bottom/cover no-repeat;transform-origin:100% 100%;transform:scale(1.05);animation:slowzoom 24s ease-in-out infinite alternate}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
       linear-gradient(180deg, rgba(10,24,33,.55) 0%, rgba(10,24,33,.35) 35%, rgba(10,24,33,.82) 100%),
       radial-gradient(ellipse at 50% 30%, rgba(29,74,99,.15), rgba(10,24,33,.5))}
-  @keyframes slowzoom{to{transform:scale(1.12)}}
+  @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.05)}}
   .hero__top{display:flex;justify-content:center;padding-top:34px}
   .logo-pill{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
   .logo-pill img{height:64px;width:auto}
@@ -296,7 +296,10 @@
     .wrap{width:calc(100% - 32px)}
     .logo-pill img{height:50px}
     .hero h1{font-size:31px;max-width:none}
-    .hero__bg{background-position:82% 55%}
+    .hero{background:linear-gradient(180deg,#2b6688 0%,#1d4a63 45%,#10202a 100%)}
+    .hero__bg{bottom:auto;height:var(--hero-img-h,560px);background-image:url('assets/hero-mobile.webp');background-position:center bottom;background-size:cover;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+    .hero::after{background:linear-gradient(180deg,rgba(10,24,33,.6) 0%,rgba(10,24,33,.45) 28%,rgba(10,24,33,.2) 45%,rgba(10,24,33,0) 60%,rgba(10,24,33,.35) 100%)}
+    .hero h1,.hero__sub{text-shadow:0 2px 14px rgba(0,0,0,.55)}
     .hero__content{padding:44px 0 80px}
     .video{width:min(330px,100%);margin:36px auto 34px;outline-offset:5px}
     .btn{width:100%;padding:19px 22px;font-size:14px}
@@ -367,7 +370,7 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="hero__bg" role="img" aria-label="Dois viajantes comemorando no alto de uma montanha com vista para um lago"></div>
+  <div class="hero__bg" role="img" aria-label="Viajante de braços abertos diante do mar e de uma cidade costeira"></div>
   <div class="wrap">
     <div class="hero__top">
       <div class="logo-pill"><img src="assets/logo.webp" alt="Simplificando Milhas"></div>
@@ -881,6 +884,14 @@
     v.addEventListener('pause',()=>{ if(started && !v.ended) show('paused'); });
     v.addEventListener('ended',()=>{ if(started) show('ended'); });
     v.addEventListener('timeupdate',()=>{ if(started && v.duration) bar.style.width=(v.currentTime/v.duration*100)+'%'; });
+  })();
+
+  // Celular: a foto do topo vai até o vídeo e depois funde no azul
+  (function(){
+    const hero=document.querySelector('.hero'), vid=document.getElementById('vsl');
+    if(!hero||!vid) return;
+    function fit(){ hero.style.setProperty('--hero-img-h', (vid.offsetTop + vid.offsetHeight*0.28) + 'px'); }
+    fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
   })();
 </script>
 
