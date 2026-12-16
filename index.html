@@ -119,7 +119,7 @@
   .extras{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:90px}
   .extra{background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px 14px 32px;transition:transform .3s ease, box-shadow .3s ease}
   .extra:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(16,32,42,.35)}
-  .extra__art{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(circle at 70% 25%,#22465a 0%,var(--ink) 65%);display:grid;place-items:center}
+  .extra__art{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(circle at 72% 22%,#8fd3de 0%,var(--teal) 22%,var(--blue) 58%,var(--blue-deep) 100%);display:grid;place-items:center}
   .extra__art svg{width:68%;height:auto;max-height:84%}
   .extra__badge{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px}
   .extra h4{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:26px 18px 8px}
@@ -204,14 +204,11 @@
 
   /* ---------- BÔNUS ---------- */
   .bonus-sec{isolation:isolate}
-  .bonus-sec::before{content:"";position:absolute;inset:0;z-index:-2;background:url('assets/bonus-fundo.webp') center 45%/cover no-repeat;opacity:.6}
-  .bonus-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 45%,rgba(29,74,99,.45) 0%,rgba(16,32,42,.85) 60%,rgba(16,32,42,.96) 100%)}
   .bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .bonus{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:14px 14px 34px}
-  .bonus .extra__art{background:radial-gradient(circle at 30% 20%,#2a5a73 0%,#142a37 70%)}
-  .bonus__tag{display:inline-block;margin:26px 18px 0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-soft)}
-  .bonus h3{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff;margin:8px 18px 8px}
-  .bonus p{font-size:16px;margin:0 18px}
+  .bonus{background:#fff;border:1px solid rgba(16,32,42,.08);box-shadow:0 30px 50px -34px rgba(16,32,42,.45);border-radius:28px;padding:14px 14px 34px}
+  .bonus__tag{display:inline-block;margin:26px 18px 0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  .bonus h3{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:8px 18px 8px}
+  .bonus p{font-size:16px;margin:0 18px;color:var(--text)}
 
   /* ---------- OFERTA ---------- */
   .offer{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
@@ -364,6 +361,23 @@
     .roadmap__progress{clip-path:none!important}
   }
 
+  /* ---------- Seções em azul claro (cor do logo) ---------- */
+  .section--sky{background:var(--teal);color:var(--ink)}
+  .section--sky .eyebrow{color:#fff}
+  .section--sky h2,.section--sky .section-head h2{color:#fff}
+  .section--sky h2 em{color:#fff;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:.1em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+  .section--sky .section-head p,.section--sky .solution__text p{color:var(--ink)}
+  .section--sky .conv__note{color:var(--blue-deep)}
+  .section--sky .conv li{border-color:transparent;box-shadow:0 14px 30px -22px rgba(16,32,42,.5)}
+  .section--sky .shot{border-color:transparent}
+
+  /* Fechamento no celular: foto menor no topo, fundindo no azul (como o hero) */
+  @media (max-width:560px){
+    .closing{padding:300px 0 100px;background:linear-gradient(180deg,#2b6688 0%,#1d4a63 40%,#10202a 100%)}
+    .closing::before{bottom:auto;height:420px;background-position:32% center;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 60%,transparent 100%)}
+    .closing::after{background:linear-gradient(180deg,rgba(10,24,33,.15) 0%,rgba(10,24,33,0) 30%,rgba(10,24,33,.35) 62%,rgba(10,24,33,0) 100%)}
+    .closing h2,.closing .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  }
 </style>
 </head>
 <body>
@@ -376,7 +390,6 @@
       <div class="logo-pill"><img src="assets/logo.webp" alt="Simplificando Milhas"></div>
     </div>
     <div class="hero__content">
-      <span class="eyebrow">Método ATR · Simplificando Milhas</span>
       <h1>Viajar com milhas é <em>mais simples</em> do que você imagina.</h1>
       <p class="hero__sub">E você <strong>não precisa ser rico</strong> nem ter <strong>cartão Black!</strong></p>
 
@@ -412,6 +425,7 @@
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Comece a aplicar o método imediatamente</div><span class="strip__dot"></span>
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M4 4l16 16"/></svg>Não precisa de cartão Black</div><span class="strip__dot"></span>
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Simples de entender e aplicar</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg>1h de aula particular</div><span class="strip__dot"></span>
     </div>
     <div class="strip__group" aria-hidden="true">
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Direto ao ponto</div><span class="strip__dot"></span>
@@ -419,6 +433,7 @@
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Comece a aplicar o método imediatamente</div><span class="strip__dot"></span>
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M4 4l16 16"/></svg>Não precisa de cartão Black</div><span class="strip__dot"></span>
       <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Simples de entender e aplicar</div><span class="strip__dot"></span>
+      <div class="strip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg>1h de aula particular</div><span class="strip__dot"></span>
     </div>
   </div>
 </section>
@@ -443,7 +458,7 @@
 </section>
 
 <!-- ================= SOLUÇÃO ================= -->
-<section class="section section--cream" id="solucao">
+<section class="section section--sky" id="solucao">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#10202a"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap solution">
     <div class="solution__text">
@@ -467,7 +482,7 @@
 
 <!-- ================= MÉTODO ATR (ROADMAP) ================= -->
 <section class="method" id="metodo">
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#f7f5f1"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#6cc1cf"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Como ele funciona por dentro</span>
@@ -483,7 +498,7 @@
         <div class="step__node"><span>A</span></div>
         <div class="step__media">
           <div class="polaroid">
-          <img src="assets/acumular.webp" alt="Casal planejando a viagem com notebook, celular e mapa" loading="lazy">
+          <img src="assets/acumular.webp" alt="Leila sorrindo e apontando para as compras que renderam milhas" loading="lazy" style="object-position:center 40%">
           <span class="step__tag">Etapa 1</span>
           </div>
         </div>
@@ -610,7 +625,7 @@
 
 
 <!-- ================= PROVA / DEPOIMENTOS ================= -->
-<section class="section section--cream" id="depoimentos">
+<section class="section section--sky" id="depoimentos">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#ffffff"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
@@ -636,7 +651,7 @@
 
 <!-- ================= QUEM ENSINA ================= -->
 <section class="section section--white" id="quem-sou-eu">
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#f7f5f1"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#6cc1cf"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap about">
     <div class="about__photo">
       <img src="assets/leila.webp" alt="Leila, criadora do Método ATR, em viagem à beira de uma piscina com palmeiras" loading="lazy">
@@ -665,7 +680,7 @@
 </section>
 
 <!-- ================= BÔNUS ================= -->
-<section class="section section--ink bonus-sec" id="bonus">
+<section class="section section--sky bonus-sec" id="bonus">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#ffffff"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
@@ -685,7 +700,7 @@
             </g>
             <path d="M226 40h62a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-34l-16 14v-14h-12a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="#ec9236"/>
             <path d="M246 58h32M246 72h20" stroke="#10202a" stroke-width="5"/>
-            <path d="M44 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#6cc1cf"/>
+            <path d="M44 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f4efe6"/>
           </svg>
         </div>
         <span class="bonus__tag">Bônus 1</span>
@@ -708,7 +723,7 @@
               <path d="M246 56a18 18 0 0 0-18 18v14l-8 10h52l-8-10V74a18 18 0 0 0-18-18zM240 106a7 7 0 0 0 12 0"/>
             </g>
             <circle cx="262" cy="58" r="9" fill="#ec9236"/>
-            <path d="M74 48l-14 26h14l-8 24 22-32H74l8-18z" fill="#6cc1cf"/>
+            <path d="M74 48l-14 26h14l-8 24 22-32H74l8-18z" fill="#f4efe6"/>
           </svg>
         </div>
         <span class="bonus__tag">Bônus 2</span>
@@ -721,7 +736,7 @@
 
 <!-- ================= OFERTA ================= -->
 <section class="section section--cream" id="oferta">
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#10202a"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><path d="M0 0C58 0 70 74 120 74S182 0 240 0Z" fill="#6cc1cf"/><path class="chev" d="M104 22l16 14 16-14"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Sua vaga</span>
